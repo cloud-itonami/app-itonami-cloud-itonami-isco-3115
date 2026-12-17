@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RobotActor } from './RobotActor.js';
-import type { InspectionRecord } from './InspectionRecord.js';
+import type { Isco3115SchemeEntry } from './Isco3115SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InspectionLedger {
+export namespace Isco3115Receipt {
   export type PropertyKeys =
-    | 'actionType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorRuling'
-    | 'ledgerHash'
-    | 'ledgerSequence'
-    | 'proposedBy'
-    | 'recordedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly coveredInspections: InspectionRecord.ObjectSet;
-    readonly proposingActor: $SingleLinkAccessor<RobotActor>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3115SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace InspectionLedger {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +70,39 @@ export namespace InspectionLedger {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorRuling'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorRuling: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerHash'
+     *   display name: 'ReceiptId'
      */
-    readonly ledgerHash: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LedgerSequence'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ledgerSequence: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedBy'
+     *   display name: 'RootCid'
      */
-    readonly proposedBy: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace InspectionLedger {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InspectionLedger, InspectionLedger.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3115Receipt, Isco3115Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionLedger.Props = keyof InspectionLedger.Props,
-  > = $Osdk.Instance<InspectionLedger, OPTIONS, K>;
+    K extends keyof Isco3115Receipt.Props = keyof Isco3115Receipt.Props,
+  > = $Osdk.Instance<Isco3115Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionLedger.Props = keyof InspectionLedger.Props,
+    K extends keyof Isco3115Receipt.Props = keyof Isco3115Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InspectionLedger extends $ObjectTypeDefinition {
+export interface Isco3115Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InspectionLedger';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3115Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InspectionLedger.ObjectSet;
-    props: InspectionLedger.Props;
-    linksType: InspectionLedger.Links;
-    strictProps: InspectionLedger.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InspectionLedger';
-    description: 'An immutable audit ledger entry recording the chain of custody for inspection actions, ensuring traceability of all robot-proposed operations.';
-    displayName: 'Inspection Ledger';
+    objectSet: Isco3115Receipt.ObjectSet;
+    props: Isco3115Receipt.Props;
+    linksType: Isco3115Receipt.Links;
+    strictProps: Isco3115Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3115Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3115.';
+    displayName: 'ISCO-3115 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface InspectionLedger extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredInspections: $ObjectMetadata.Link<InspectionRecord, true>;
-      proposingActor: $ObjectMetadata.Link<RobotActor, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3115SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'CanonicalTargetId'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface InspectionLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +205,39 @@ export interface InspectionLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorRuling'
+       *   display name: 'OntologyVerificationState'
        */
-      governorRuling: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerHash'
+       *   display name: 'ReceiptId'
        */
-      ledgerHash: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerSequence'
+       *   display name: 'RepositoryAnchorId'
        */
-      ledgerSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedBy'
+       *   display name: 'RootCid'
        */
-      proposedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'SchemeEntryId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface InspectionLedger extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InspectionLedger';
+    rid: 'ri.Isco3115Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InspectionLedger = {
+export const Isco3115Receipt = {
   type: 'object',
-  apiName: 'InspectionLedger',
+  apiName: 'Isco3115Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InspectionLedger',
+    rid: 'ri.Isco3115Receipt',
   },
-} satisfies InspectionLedger & { internalDoNotUseMetadata: { rid: string } } as InspectionLedger;
+} satisfies Isco3115Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3115Receipt;

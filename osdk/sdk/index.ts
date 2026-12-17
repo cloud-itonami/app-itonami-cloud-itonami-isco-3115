@@ -1,23 +1,16 @@
-export {
-  activateRobotActor,
-  appendInspectionLedger,
-  approveGovernorRuling,
-  escalateMechanicalHazard,
-  recordMechanicalMeasurement,
-  updateSiteCompliance,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  InspectionLedger,
-  InspectionRecord,
-  MechanicalSystem,
-  RobotActor,
-  SafetyLog,
-  SiteDocumentation,
+  RepositoryAnchor,
+  Isco3115ConceptNode,
+  Isco3115CrosswalkEdge,
+  Isco3115Receipt,
+  Isco3115SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

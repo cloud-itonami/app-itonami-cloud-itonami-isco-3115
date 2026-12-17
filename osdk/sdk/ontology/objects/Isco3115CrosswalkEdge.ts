@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InspectionRecord } from './InspectionRecord.js';
-import type { SiteDocumentation } from './SiteDocumentation.js';
+import type { Isco3115ConceptNode } from './Isco3115ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MechanicalSystem {
+export namespace Isco3115CrosswalkEdge {
   export type PropertyKeys =
-    | 'commissionedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastMaintenanceAt'
-    | 'operationalStatus'
-    | 'siteId'
-    | 'systemName'
-    | 'systemType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly inspectionRecords: InspectionRecord.ObjectSet;
-    readonly siteDocumentation: $SingleLinkAccessor<SiteDocumentation>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3115ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,15 @@ export namespace MechanicalSystem {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace MechanicalSystem {
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'MappingRelation'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SystemName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly systemName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SystemType'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly systemType: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace MechanicalSystem {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MechanicalSystem, MechanicalSystem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3115CrosswalkEdge, Isco3115CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MechanicalSystem.Props = keyof MechanicalSystem.Props,
-  > = $Osdk.Instance<MechanicalSystem, OPTIONS, K>;
+    K extends keyof Isco3115CrosswalkEdge.Props = keyof Isco3115CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3115CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MechanicalSystem.Props = keyof MechanicalSystem.Props,
+    K extends keyof Isco3115CrosswalkEdge.Props = keyof Isco3115CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MechanicalSystem extends $ObjectTypeDefinition {
+export interface Isco3115CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MechanicalSystem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3115CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MechanicalSystem.ObjectSet;
-    props: MechanicalSystem.Props;
-    linksType: MechanicalSystem.Links;
-    strictProps: MechanicalSystem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MechanicalSystem';
-    description: 'A mechanical system or assembly under inspection, representing the physical asset being tested by the inspection robot.';
-    displayName: 'Mechanical System';
+    objectSet: Isco3115CrosswalkEdge.ObjectSet;
+    props: Isco3115CrosswalkEdge.Props;
+    linksType: Isco3115CrosswalkEdge.Links;
+    strictProps: Isco3115CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3115CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3115 concepts to external registries.';
+    displayName: 'ISCO-3115 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface MechanicalSystem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inspectionRecords: $ObjectMetadata.Link<InspectionRecord, true>;
-      siteDocumentation: $ObjectMetadata.Link<SiteDocumentation, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3115ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface MechanicalSystem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface MechanicalSystem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'MappingRelation'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SystemName'
+       *   display name: 'TargetConceptCode'
        */
-      systemName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SystemType'
+       *   display name: 'TargetSchemeCode'
        */
-      systemType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface MechanicalSystem extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MechanicalSystem';
+    rid: 'ri.Isco3115CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MechanicalSystem = {
+export const Isco3115CrosswalkEdge = {
   type: 'object',
-  apiName: 'MechanicalSystem',
+  apiName: 'Isco3115CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MechanicalSystem',
+    rid: 'ri.Isco3115CrosswalkEdge',
   },
-} satisfies MechanicalSystem & { internalDoNotUseMetadata: { rid: string } } as MechanicalSystem;
+} satisfies Isco3115CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3115CrosswalkEdge;
